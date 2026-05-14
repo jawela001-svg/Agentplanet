@@ -1,119 +1,40 @@
 [
-  {
-    "id": "shopify",
-    "name": "Shopify",
-    "category": "E-commerce",
-    "auth_type": "api_key",
-    "auth_fields": [
-      { "name": "shop_domain", "type": "string", "placeholder": "mystore.myshopify.com" },
-      { "name": "access_token", "type": "password", "placeholder": "shpat_..." }
-    ],
-    "base_url": "https://{{shop_domain}}/admin/api/2024-01",
-    "tools": [
-      { "name": "get_orders", "method": "GET", "path": "/orders.json", "description": "Fetch all orders" },
-      { "name": "get_order", "method": "GET", "path": "/orders/{{order_id}}.json", "description": "Fetch a specific order" },
-      { "name": "update_order", "method": "PUT", "path": "/orders/{{order_id}}.json", "description": "Update order status" }
-    ]
-  },
-  {
-    "id": "stripe",
-    "name": "Stripe",
-    "category": "Payments",
-    "auth_type": "bearer",
-    "auth_fields": [
-      { "name": "secret_key", "type": "password", "placeholder": "sk_test_..." }
-    ],
-    "base_url": "https://api.stripe.com/v1",
-    "tools": [
-      { "name": "list_charges", "method": "GET", "path": "/charges", "description": "List all charges" },
-      { "name": "create_refund", "method": "POST", "path": "/refunds", "description": "Refund a charge" },
-      { "name": "get_customer", "method": "GET", "path": "/customers/{{customer_id}}", "description": "Get customer details" }
-    ]
-  },
-  {
-    "id": "slack",
-    "name": "Slack",
-    "category": "Communication",
-    "auth_type": "bearer",
-    "auth_fields": [
-      { "name": "bot_token", "type": "password", "placeholder": "xoxb-..." }
-    ],
-    "base_url": "https://slack.com/api",
-    "tools": [
-      { "name": "post_message", "method": "POST", "path": "/chat.postMessage", "description": "Send a message to a channel" },
-      { "name": "list_channels", "method": "GET", "path": "/conversations.list", "description": "List all channels" }
-    ]
-  },
-  {
-    "id": "gmail",
-    "name": "Gmail",
-    "category": "Communication",
-    "auth_type": "api_key",
-    "auth_fields": [
-      { "name": "api_key", "type": "password", "placeholder": "Google API Key" }
-    ],
-    "base_url": "https://gmail.googleapis.com/gmail/v1",
-    "tools": [
-      { "name": "send_email", "method": "POST", "path": "/users/me/messages/send", "description": "Send an email" },
-      { "name": "list_messages", "method": "GET", "path": "/users/me/messages", "description": "List emails" }
-    ]
-  },
-  {
-    "id": "alpaca",
-    "name": "Alpaca (Read-Only)",
-    "category": "Trading",
-    "auth_type": "api_key",
-    "auth_fields": [
-      { "name": "api_key_id", "type": "string", "placeholder": "AK..." },
-      { "name": "secret_key", "type": "password", "placeholder": "..." }
-    ],
-    "base_url": "https://data.alpaca.markets/v2",
-    "tools": [
-      { "name": "get_bars", "method": "GET", "path": "/stocks/bars", "description": "Get historical price bars" },
-      { "name": "get_trades", "method": "GET", "path": "/stocks/{{symbol}}/trades", "description": "Get recent trades" },
-      { "name": "get_account", "method": "GET", "path": "/account", "description": "Get account summary" }
-    ]
-  },
-  {
-    "id": "hubspot",
-    "name": "HubSpot",
-    "category": "CRM",
-    "auth_type": "bearer",
-    "auth_fields": [
-      { "name": "access_token", "type": "password", "placeholder": "pat-..." }
-    ],
-    "base_url": "https://api.hubapi.com",
-    "tools": [
-      { "name": "get_contacts", "method": "GET", "path": "/crm/v3/objects/contacts", "description": "List contacts" },
-      { "name": "create_deal", "method": "POST", "path": "/crm/v3/objects/deals", "description": "Create a new deal" }
-    ]
-  },
-  {
-    "id": "notion",
-    "name": "Notion",
-    "category": "Productivity",
-    "auth_type": "bearer",
-    "auth_fields": [
-      { "name": "internal_integration_token", "type": "password", "placeholder": "secret_..." }
-    ],
-    "base_url": "https://api.notion.com/v1",
-    "tools": [
-      { "name": "query_database", "method": "POST", "path": "/databases/{{database_id}}/query", "description": "Search database entries" },
-      { "name": "create_page", "method": "POST", "path": "/pages", "description": "Create a new page" }
-    ]
-  },
-  {
-    "id": "asana",
-    "name": "Asana",
-    "category": "Productivity",
-    "auth_type": "bearer",
-    "auth_fields": [
-      { "name": "personal_access_token", "type": "password", "placeholder": "0/..." }
-    ],
-    "base_url": "https://app.asana.com/api/1.0",
-    "tools": [
-      { "name": "create_task", "method": "POST", "path": "/tasks", "description": "Create a new task" },
-      { "name": "get_projects", "method": "GET", "path": "/projects", "description": "List all projects" }
-    ]
-  }
+  {"id":"shopify","name":"Shopify","category":"E-commerce","icon":"🛍️","auth_type":"api_key","auth_fields":[{"name":"shop_domain","type":"string","placeholder":"mystore.myshopify.com"},{"name":"access_token","type":"password","placeholder":"shpat_..."}],"base_url":"https://{{shop_domain}}/admin/api/2024-01","tools":[{"name":"get_orders","method":"GET","path":"/orders.json","description":"Fetch all orders"},{"name":"get_order","method":"GET","path":"/orders/{{order_id}}.json","description":"Fetch specific order"},{"name":"update_order","method":"PUT","path":"/orders/{{order_id}}.json","description":"Update order status"},{"name":"get_products","method":"GET","path":"/products.json","description":"List all products"},{"name":"get_customers","method":"GET","path":"/customers.json","description":"List customers"}]},
+  {"id":"woocommerce","name":"WooCommerce","category":"E-commerce","icon":"🛒","auth_type":"basic","auth_fields":[{"name":"store_url","type":"string","placeholder":"https://mystore.com"},{"name":"consumer_key","type":"password","placeholder":"ck_..."},{"name":"consumer_secret","type":"password","placeholder":"cs_..."}],"base_url":"{{store_url}}/wp-json/wc/v3","tools":[{"name":"get_orders","method":"GET","path":"/orders","description":"List orders"},{"name":"get_products","method":"GET","path":"/products","description":"List products"},{"name":"update_order","method":"PUT","path":"/orders/{{order_id}}","description":"Update order"}]},
+  {"id":"stripe","name":"Stripe","category":"Payments","icon":"💳","auth_type":"bearer","auth_fields":[{"name":"secret_key","type":"password","placeholder":"sk_test_..."}],"base_url":"https://api.stripe.com/v1","tools":[{"name":"list_charges","method":"GET","path":"/charges","description":"List charges"},{"name":"create_refund","method":"POST","path":"/refunds","description":"Refund a charge"},{"name":"get_customer","method":"GET","path":"/customers/{{customer_id}}","description":"Get customer"},{"name":"list_invoices","method":"GET","path":"/invoices","description":"List invoices"}]},
+  {"id":"klaviyo","name":"Klaviyo","category":"E-commerce","icon":"📧","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"pk_..."}],"base_url":"https://a.klaviyo.com/api","tools":[{"name":"get_profiles","method":"GET","path":"/profiles","description":"List profiles"},{"name":"create_event","method":"POST","path":"/events","description":"Track event"},{"name":"get_lists","method":"GET","path":"/lists","description":"Get lists"}]},
+  {"id":"aftership","name":"AfterShip","category":"E-commerce","icon":"📦","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"asat_..."}],"base_url":"https://api.aftership.com/v4","tools":[{"name":"get_trackings","method":"GET","path":"/trackings","description":"List shipment trackings"},{"name":"create_tracking","method":"POST","path":"/trackings","description":"Create tracking"}]},
+  {"id":"gorgias","name":"Gorgias","category":"E-commerce","icon":"🎧","auth_type":"api_key","auth_fields":[{"name":"domain","type":"string","placeholder":"mystore.gorgias.com"},{"name":"api_key","type":"password","placeholder":"..."},{"name":"email","type":"string","placeholder":"admin@store.com"}],"base_url":"https://{{domain}}/api","tools":[{"name":"list_tickets","method":"GET","path":"/tickets","description":"List support tickets"},{"name":"create_ticket","method":"POST","path":"/tickets","description":"Create ticket"}]},
+  {"id":"zendesk","name":"Zendesk","category":"E-commerce","icon":"💬","auth_type":"api_key","auth_fields":[{"name":"subdomain","type":"string","placeholder":"mycompany"},{"name":"email","type":"string","placeholder":"admin@co.com"},{"name":"api_token","type":"password","placeholder":"..."}],"base_url":"https://{{subdomain}}.zendesk.com/api/v2","tools":[{"name":"list_tickets","method":"GET","path":"/tickets.json","description":"List tickets"},{"name":"create_ticket","method":"POST","path":"/tickets.json","description":"Create ticket"}]},
+  {"id":"shipstation","name":"ShipStation","category":"E-commerce","icon":"🚢","auth_type":"basic","auth_fields":[{"name":"api_key","type":"password","placeholder":"API Key"},{"name":"api_secret","type":"password","placeholder":"API Secret"}],"base_url":"https://ssapi.shipstation.com","tools":[{"name":"list_orders","method":"GET","path":"/orders","description":"List orders"},{"name":"create_label","method":"POST","path":"/shipments/createlabel","description":"Create shipping label"}]},
+  {"id":"alpaca","name":"Alpaca (Read-Only)","category":"Trading","icon":"📈","auth_type":"api_key","auth_fields":[{"name":"api_key_id","type":"string","placeholder":"AK..."},{"name":"secret_key","type":"password","placeholder":"..."}],"base_url":"https://data.alpaca.markets/v2","tools":[{"name":"get_bars","method":"GET","path":"/stocks/bars","description":"Historical price bars"},{"name":"get_snapshot","method":"GET","path":"/stocks/{{symbol}}/snapshot","description":"Current snapshot"},{"name":"get_trades","method":"GET","path":"/stocks/{{symbol}}/trades/latest","description":"Latest trade"}]},
+  {"id":"yahoo_finance","name":"Yahoo Finance","category":"Trading","icon":"📊","auth_type":"api_key","auth_fields":[{"name":"rapidapi_key","type":"password","placeholder":"RapidAPI key"}],"base_url":"https://apidojo-yahoo-finance-v1.p.rapidapi.com","tools":[{"name":"get_quote","method":"GET","path":"/stock/v2/get-summary?symbol={{symbol}}","description":"Stock summary"},{"name":"get_chart","method":"GET","path":"/stock/v3/get-chart?symbol={{symbol}}","description":"Price chart data"}]},
+  {"id":"coingecko","name":"CoinGecko","category":"Trading","icon":"🦎","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"CG-... (or leave empty for free)"}],"base_url":"https://api.coingecko.com/api/v3","tools":[{"name":"get_price","method":"GET","path":"/simple/price?ids={{coin_id}}&vs_currencies=usd","description":"Current price"},{"name":"get_markets","method":"GET","path":"/coins/markets?vs_currency=usd","description":"Market data"},{"name":"get_coin","method":"GET","path":"/coins/{{coin_id}}","description":"Coin details"}]},
+  {"id":"alpha_vantage","name":"Alpha Vantage","category":"Trading","icon":"📉","auth_type":"api_key","auth_fields":[{"name":"apikey","type":"password","placeholder":"Your API key"}],"base_url":"https://www.alphavantage.co","tools":[{"name":"get_intraday","method":"GET","path":"/query?function=TIME_SERIES_INTRADAY&symbol={{symbol}}&interval=5min&apikey={{apikey}}","description":"Intraday data"},{"name":"get_rsi","method":"GET","path":"/query?function=RSI&symbol={{symbol}}&interval=daily&time_period=14&series_type=close&apikey={{apikey}}","description":"RSI indicator"},{"name":"get_macd","method":"GET","path":"/query?function=MACD&symbol={{symbol}}&interval=daily&series_type=close&apikey={{apikey}}","description":"MACD indicator"}]},
+  {"id":"polygon","name":"Polygon.io","category":"Trading","icon":"🔷","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"..."}],"base_url":"https://api.polygon.io","tools":[{"name":"get_aggs","method":"GET","path":"/v2/aggs/ticker/{{symbol}}/range/1/day/{{from}}/{{to}}?apiKey={{api_key}}","description":"Aggregate bars"},{"name":"get_ticker","method":"GET","path":"/v3/reference/tickers/{{symbol}}?apiKey={{api_key}}","description":"Ticker details"}]},
+  {"id":"hubspot","name":"HubSpot","category":"Marketing","icon":"🧲","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"pat-..."}],"base_url":"https://api.hubapi.com","tools":[{"name":"get_contacts","method":"GET","path":"/crm/v3/objects/contacts","description":"List contacts"},{"name":"create_contact","method":"POST","path":"/crm/v3/objects/contacts","description":"Create contact"},{"name":"create_deal","method":"POST","path":"/crm/v3/objects/deals","description":"Create deal"},{"name":"get_companies","method":"GET","path":"/crm/v3/objects/companies","description":"List companies"}]},
+  {"id":"mailchimp","name":"Mailchimp","category":"Marketing","icon":"🐒","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"..."},{"name":"server_prefix","type":"string","placeholder":"us1"}],"base_url":"https://{{server_prefix}}.api.mailchimp.com/3.0","tools":[{"name":"get_lists","method":"GET","path":"/lists","description":"Get audiences"},{"name":"add_member","method":"POST","path":"/lists/{{list_id}}/members","description":"Add subscriber"},{"name":"get_campaigns","method":"GET","path":"/campaigns","description":"List campaigns"}]},
+  {"id":"facebook_ads","name":"Facebook Ads","category":"Marketing","icon":"📘","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"EAA..."}],"base_url":"https://graph.facebook.com/v18.0","tools":[{"name":"get_campaigns","method":"GET","path":"/act_{{ad_account_id}}/campaigns","description":"List campaigns"},{"name":"get_insights","method":"GET","path":"/{{campaign_id}}/insights","description":"Campaign insights"}]},
+  {"id":"google_ads","name":"Google Ads","category":"Marketing","icon":"📢","auth_type":"bearer","auth_fields":[{"name":"developer_token","type":"password","placeholder":"..."},{"name":"access_token","type":"password","placeholder":"ya29..."}],"base_url":"https://googleads.googleapis.com/v14","tools":[{"name":"search","method":"POST","path":"/customers/{{customer_id}}/googleAds:search","description":"Query campaigns"}]},
+  {"id":"semrush","name":"SEMrush","category":"Marketing","icon":"🔍","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"..."}],"base_url":"https://api.semrush.com","tools":[{"name":"domain_overview","method":"GET","path":"/?type=domain_ranks&key={{api_key}}&domain={{domain}}","description":"Domain overview"},{"name":"keyword_overview","method":"GET","path":"/?type=phrase_all&key={{api_key}}&phrase={{keyword}}","description":"Keyword data"}]},
+  {"id":"slack","name":"Slack","category":"Communication","icon":"💬","auth_type":"bearer","auth_fields":[{"name":"bot_token","type":"password","placeholder":"xoxb-..."}],"base_url":"https://slack.com/api","tools":[{"name":"post_message","method":"POST","path":"/chat.postMessage","description":"Send message"},{"name":"list_channels","method":"GET","path":"/conversations.list","description":"List channels"},{"name":"list_users","method":"GET","path":"/users.list","description":"List users"}]},
+  {"id":"gmail","name":"Gmail","category":"Communication","icon":"✉️","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"ya29..."}],"base_url":"https://gmail.googleapis.com/gmail/v1","tools":[{"name":"send_email","method":"POST","path":"/users/me/messages/send","description":"Send email"},{"name":"list_messages","method":"GET","path":"/users/me/messages","description":"List emails"}]},
+  {"id":"twilio","name":"Twilio (SMS)","category":"Communication","icon":"📱","auth_type":"basic","auth_fields":[{"name":"account_sid","type":"string","placeholder":"AC..."},{"name":"auth_token","type":"password","placeholder":"..."}],"base_url":"https://api.twilio.com/2010-04-01/Accounts/{{account_sid}}","tools":[{"name":"send_sms","method":"POST","path":"/Messages.json","description":"Send SMS"},{"name":"list_messages","method":"GET","path":"/Messages.json","description":"List messages"}]},
+  {"id":"telegram","name":"Telegram","category":"Communication","icon":"✈️","auth_type":"api_key","auth_fields":[{"name":"bot_token","type":"password","placeholder":"123456:ABC-DEF..."}],"base_url":"https://api.telegram.org/bot{{bot_token}}","tools":[{"name":"send_message","method":"POST","path":"/sendMessage","description":"Send message"},{"name":"get_updates","method":"GET","path":"/getUpdates","description":"Get updates"}]},
+  {"id":"notion","name":"Notion","category":"Productivity","icon":"📝","auth_type":"bearer","auth_fields":[{"name":"integration_token","type":"password","placeholder":"secret_..."}],"base_url":"https://api.notion.com/v1","tools":[{"name":"query_database","method":"POST","path":"/databases/{{database_id}}/query","description":"Query database"},{"name":"create_page","method":"POST","path":"/pages","description":"Create page"},{"name":"search","method":"POST","path":"/search","description":"Search all"}]},
+  {"id":"asana","name":"Asana","category":"Productivity","icon":"✅","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"0/..."}],"base_url":"https://app.asana.com/api/1.0","tools":[{"name":"create_task","method":"POST","path":"/tasks","description":"Create task"},{"name":"get_projects","method":"GET","path":"/projects","description":"List projects"},{"name":"get_tasks","method":"GET","path":"/tasks","description":"List tasks"}]},
+  {"id":"trello","name":"Trello","category":"Productivity","icon":"📋","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"string","placeholder":"..."},{"name":"token","type":"password","placeholder":"..."}],"base_url":"https://api.trello.com/1","tools":[{"name":"get_boards","method":"GET","path":"/members/me/boards?key={{api_key}}&token={{token}}","description":"List boards"},{"name":"create_card","method":"POST","path":"/cards?key={{api_key}}&token={{token}}","description":"Create card"}]},
+  {"id":"jira","name":"Jira","category":"Productivity","icon":"🔵","auth_type":"basic","auth_fields":[{"name":"domain","type":"string","placeholder":"mycompany.atlassian.net"},{"name":"email","type":"string","placeholder":"user@company.com"},{"name":"api_token","type":"password","placeholder":"..."}],"base_url":"https://{{domain}}/rest/api/3","tools":[{"name":"search_issues","method":"POST","path":"/search","description":"Search issues (JQL)"},{"name":"create_issue","method":"POST","path":"/issue","description":"Create issue"},{"name":"get_projects","method":"GET","path":"/project","description":"List projects"}]},
+  {"id":"linear","name":"Linear","category":"Productivity","icon":"🟣","auth_type":"bearer","auth_fields":[{"name":"api_key","type":"password","placeholder":"lin_api_..."}],"base_url":"https://api.linear.app","tools":[{"name":"graphql","method":"POST","path":"/graphql","description":"GraphQL query"}]},
+  {"id":"google_calendar","name":"Google Calendar","category":"Productivity","icon":"📅","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"ya29..."}],"base_url":"https://www.googleapis.com/calendar/v3","tools":[{"name":"list_events","method":"GET","path":"/calendars/primary/events","description":"List events"},{"name":"create_event","method":"POST","path":"/calendars/primary/events","description":"Create event"}]},
+  {"id":"google_sheets","name":"Google Sheets","category":"Productivity","icon":"📊","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"ya29..."}],"base_url":"https://sheets.googleapis.com/v4/spreadsheets","tools":[{"name":"get_values","method":"GET","path":"/{{spreadsheet_id}}/values/{{range}}","description":"Read cells"},{"name":"update_values","method":"PUT","path":"/{{spreadsheet_id}}/values/{{range}}","description":"Write cells"}]},
+  {"id":"airtable","name":"Airtable","category":"Productivity","icon":"🗄️","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"pat..."}],"base_url":"https://api.airtable.com/v0","tools":[{"name":"list_records","method":"GET","path":"/{{base_id}}/{{table_name}}","description":"List records"},{"name":"create_record","method":"POST","path":"/{{base_id}}/{{table_name}}","description":"Create record"}]},
+  {"id":"calendly","name":"Calendly","category":"Operations","icon":"📆","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"..."}],"base_url":"https://api.calendly.com","tools":[{"name":"get_events","method":"GET","path":"/scheduled_events","description":"List events"},{"name":"get_user","method":"GET","path":"/users/me","description":"Current user"}]},
+  {"id":"docusign","name":"DocuSign","category":"Operations","icon":"✍️","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"..."},{"name":"account_id","type":"string","placeholder":"..."}],"base_url":"https://demo.docusign.net/restapi/v2.1/accounts/{{account_id}}","tools":[{"name":"list_envelopes","method":"GET","path":"/envelopes","description":"List envelopes"},{"name":"create_envelope","method":"POST","path":"/envelopes","description":"Send for signature"}]},
+  {"id":"bamboohr","name":"BambooHR","category":"HR","icon":"🎋","auth_type":"basic","auth_fields":[{"name":"subdomain","type":"string","placeholder":"mycompany"},{"name":"api_key","type":"password","placeholder":"..."}],"base_url":"https://api.bamboohr.com/api/gateway.php/{{subdomain}}/v1","tools":[{"name":"get_employees","method":"GET","path":"/employees/directory","description":"Employee directory"},{"name":"get_employee","method":"GET","path":"/employees/{{employee_id}}","description":"Employee details"},{"name":"get_time_off","method":"GET","path":"/time_off/requests","description":"Time off requests"}]},
+  {"id":"gusto","name":"Gusto","category":"HR","icon":"💰","auth_type":"bearer","auth_fields":[{"name":"access_token","type":"password","placeholder":"..."}],"base_url":"https://api.gusto.com/v1","tools":[{"name":"get_employees","method":"GET","path":"/companies/{{company_id}}/employees","description":"List employees"},{"name":"get_payrolls","method":"GET","path":"/companies/{{company_id}}/payrolls","description":"List payrolls"}]},
+  {"id":"lever","name":"Lever","category":"HR","icon":"🔧","auth_type":"basic","auth_fields":[{"name":"api_key","type":"password","placeholder":"..."}],"base_url":"https://api.lever.co/v1","tools":[{"name":"list_opportunities","method":"GET","path":"/opportunities","description":"List candidates"},{"name":"create_opportunity","method":"POST","path":"/opportunities","description":"Create candidate"}]},
+  {"id":"greenhouse","name":"Greenhouse","category":"HR","icon":"🌿","auth_type":"basic","auth_fields":[{"name":"api_key","type":"password","placeholder":"..."}],"base_url":"https://harvest.greenhouse.io/v1","tools":[{"name":"list_candidates","method":"GET","path":"/candidates","description":"List candidates"},{"name":"list_jobs","method":"GET","path":"/jobs","description":"List open jobs"},{"name":"list_applications","method":"GET","path":"/applications","description":"List applications"}]},
+  {"id":"openai","name":"OpenAI","category":"AI","icon":"🤖","auth_type":"bearer","auth_fields":[{"name":"api_key","type":"password","placeholder":"sk-proj-..."}],"base_url":"https://api.openai.com/v1","tools":[{"name":"chat_completion","method":"POST","path":"/chat/completions","description":"Generate text"},{"name":"list_models","method":"GET","path":"/models","description":"List models"}]},
+  {"id":"anthropic","name":"Anthropic","category":"AI","icon":"🧠","auth_type":"api_key","auth_fields":[{"name":"api_key","type":"password","placeholder":"sk-ant-..."}],"base_url":"https://api.anthropic.com/v1","tools":[{"name":"create_message","method":"POST","path":"/messages","description":"Generate text"}]}
 ]
