@@ -1,0 +1,119 @@
+[
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "category": "E-commerce",
+    "auth_type": "api_key",
+    "auth_fields": [
+      { "name": "shop_domain", "type": "string", "placeholder": "mystore.myshopify.com" },
+      { "name": "access_token", "type": "password", "placeholder": "shpat_..." }
+    ],
+    "base_url": "https://{{shop_domain}}/admin/api/2024-01",
+    "tools": [
+      { "name": "get_orders", "method": "GET", "path": "/orders.json", "description": "Fetch all orders" },
+      { "name": "get_order", "method": "GET", "path": "/orders/{{order_id}}.json", "description": "Fetch a specific order" },
+      { "name": "update_order", "method": "PUT", "path": "/orders/{{order_id}}.json", "description": "Update order status" }
+    ]
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "category": "Payments",
+    "auth_type": "bearer",
+    "auth_fields": [
+      { "name": "secret_key", "type": "password", "placeholder": "sk_test_..." }
+    ],
+    "base_url": "https://api.stripe.com/v1",
+    "tools": [
+      { "name": "list_charges", "method": "GET", "path": "/charges", "description": "List all charges" },
+      { "name": "create_refund", "method": "POST", "path": "/refunds", "description": "Refund a charge" },
+      { "name": "get_customer", "method": "GET", "path": "/customers/{{customer_id}}", "description": "Get customer details" }
+    ]
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "category": "Communication",
+    "auth_type": "bearer",
+    "auth_fields": [
+      { "name": "bot_token", "type": "password", "placeholder": "xoxb-..." }
+    ],
+    "base_url": "https://slack.com/api",
+    "tools": [
+      { "name": "post_message", "method": "POST", "path": "/chat.postMessage", "description": "Send a message to a channel" },
+      { "name": "list_channels", "method": "GET", "path": "/conversations.list", "description": "List all channels" }
+    ]
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "category": "Communication",
+    "auth_type": "api_key",
+    "auth_fields": [
+      { "name": "api_key", "type": "password", "placeholder": "Google API Key" }
+    ],
+    "base_url": "https://gmail.googleapis.com/gmail/v1",
+    "tools": [
+      { "name": "send_email", "method": "POST", "path": "/users/me/messages/send", "description": "Send an email" },
+      { "name": "list_messages", "method": "GET", "path": "/users/me/messages", "description": "List emails" }
+    ]
+  },
+  {
+    "id": "alpaca",
+    "name": "Alpaca (Read-Only)",
+    "category": "Trading",
+    "auth_type": "api_key",
+    "auth_fields": [
+      { "name": "api_key_id", "type": "string", "placeholder": "AK..." },
+      { "name": "secret_key", "type": "password", "placeholder": "..." }
+    ],
+    "base_url": "https://data.alpaca.markets/v2",
+    "tools": [
+      { "name": "get_bars", "method": "GET", "path": "/stocks/bars", "description": "Get historical price bars" },
+      { "name": "get_trades", "method": "GET", "path": "/stocks/{{symbol}}/trades", "description": "Get recent trades" },
+      { "name": "get_account", "method": "GET", "path": "/account", "description": "Get account summary" }
+    ]
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "category": "CRM",
+    "auth_type": "bearer",
+    "auth_fields": [
+      { "name": "access_token", "type": "password", "placeholder": "pat-..." }
+    ],
+    "base_url": "https://api.hubapi.com",
+    "tools": [
+      { "name": "get_contacts", "method": "GET", "path": "/crm/v3/objects/contacts", "description": "List contacts" },
+      { "name": "create_deal", "method": "POST", "path": "/crm/v3/objects/deals", "description": "Create a new deal" }
+    ]
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "category": "Productivity",
+    "auth_type": "bearer",
+    "auth_fields": [
+      { "name": "internal_integration_token", "type": "password", "placeholder": "secret_..." }
+    ],
+    "base_url": "https://api.notion.com/v1",
+    "tools": [
+      { "name": "query_database", "method": "POST", "path": "/databases/{{database_id}}/query", "description": "Search database entries" },
+      { "name": "create_page", "method": "POST", "path": "/pages", "description": "Create a new page" }
+    ]
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "category": "Productivity",
+    "auth_type": "bearer",
+    "auth_fields": [
+      { "name": "personal_access_token", "type": "password", "placeholder": "0/..." }
+    ],
+    "base_url": "https://app.asana.com/api/1.0",
+    "tools": [
+      { "name": "create_task", "method": "POST", "path": "/tasks", "description": "Create a new task" },
+      { "name": "get_projects", "method": "GET", "path": "/projects", "description": "List all projects" }
+    ]
+  }
+]

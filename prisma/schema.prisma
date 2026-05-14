@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String                @id @default(cuid())
+  email           String                @unique
+  name            String?
+  avatar          String?
+  password        String
+  role            Role                  @default(MEMBER)
+  orgId           String
+  organization    Organization          @relation(fields: [orgId], references: [id])
+  credentials     ConnectorCredential[]
+  llmCredentials  UserLLMCredential[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+}
+
+model Organization {
+  id            String   @id @default(cuid())
+  name          String
+  plan          Plan     @default(FREE)
+  paystackSubId String?  @unique
+  users         User[]
+  agents        Agent[]
+  usage         Usage?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Agent {
+  id            String       @id @default(cuid())
+  name          String
+  description   String?
+  category      Category     @default(GENERAL)
+  workflow      Json
+  orgId         String
+  organization  Organization @relation(fields: [orgId], references: [id])
+  executions    Execution[]
+  triggers      Trigger[]
+  guardRails    GuardRail[]
+  isActive      Boolean      @default(true)
+  version       Int          @default(1)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Execution {
+  id          String           @id @default(cuid())
+  agentId     String
+  agent       Agent            @relation(fields: [agentId], references: [id])
+  status      Status           @default(PENDING)
+  logs        Json
+  trace       Json?
+  cost        Float            @default(0.0)
+  duration    Int?
+  escalation  Escalation?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model ConnectorCredential {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  connectorId  String
+  credentials  String   // AES-256 encrypted
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model UserLLMCredential {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  provider  String   // "openai", "anthropic", "groq", "together"
+  apiKey    String   // AES-256 encrypted
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Trigger {
+  id        String      @id @default(cuid())
+  agentId   String
+  agent     Agent       @relation(fields: [agentId], references: [id])
+  type      TriggerType
+  config    Json
+  createdAt DateTime    @default(now())
+}
+
+model GuardRail {
+  id        String @id @default(cuid())
+  agentId   String
+  agent     Agent  @relation(fields: [agentId], references: [id])
+  ruleType  String
+  condition String
+  action    String
+}
+
+model Escalation {
+  id          String           @id @default(cuid())
+  executionId String           @unique
+  execution   Execution        @relation(fields: [executionId], references: [id])
+  status      EscalationStatus @default(PENDING)
+  suggestion  String?
+  decidedBy   String?
+  createdAt   DateTime         @default(now())
+}
+
+model Usage {
+  id           String       @id @default(cuid())
+  orgId        String       @unique
+  organization Organization @relation(fields: [orgId], references: [id])
+  interactions Int          @default(0)
+  apiCalls     Int          @default(0)
+  month        Int
+  year         Int
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+  BUSINESS
+  ENTERPRISE
+}
+
+enum Category {
+  GENERAL
+  ECOMMERCE
+  TRADING
+  MARKETING
+  OPERATIONS
+  HR
+}
+
+enum Status {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  ESCALATED
+}
+
+enum TriggerType {
+  WEBHOOK
+  SCHEDULE
+  POLLING
+  EVENT
+  MANUAL
+}
+
+enum EscalationStatus {
+  PENDING
+  APPROVED
+  DENIED
+}
